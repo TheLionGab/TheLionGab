@@ -1,58 +1,49 @@
-# Gabriel
+# Gabriel Vesz
 
-Software engineer from Mato Grosso, Brazil. I build TypeScript/Node
-backends, React Native (Expo) apps, and AI features with Supabase/Postgres,
-and I use coding agents (Claude Code, Codex) daily, with tests, CI, and
-review gates around them.
+Fundador da Lion em Cuiabá, Mato Grosso. Construo apps de agronegócio com React Native, Expo e Supabase.
 
-## Public work
+_Founder of Lion (Cuiabá, Mato Grosso, Brazil). I build agribusiness apps with React Native, Expo and Supabase._
 
-- [agent-merge-guard](https://github.com/TheLionGab/agent-merge-guard):
-  pure decision gates for multi-agent workflows. The agent only reads; a
-  deterministic function decides the merge (path allowlist, single SHA,
-  CI), and untrusted text is marked as data. 21 tests, checked by mutation.
-- [deterministic-answer-grader](https://github.com/TheLionGab/deterministic-answer-grader):
-  offline, deterministic grader for LLM chat answers (Deno/TypeScript).
-  Fixed questions, hard safety failures, reproducible score: 18 of 19
-  (0.947) from a production run, with the failing case explained.
-- [whatsapp-gateway-express](https://github.com/TheLionGab/whatsapp-gateway-express):
-  Node 22 + TypeScript strict service for the WhatsApp Business Cloud API.
-  Zod contracts, signature-checked webhook, authenticated send, dry-run
-  mode, Vitest + Supertest, CI.
-- [whatsapp-gateway-nestjs](https://github.com/TheLionGab/whatsapp-gateway-nestjs):
-  the same service ported to NestJS: module, controllers, provider with an
-  injectable `fetch`, guards, Zod pipe, exception filter. 23 tests, and
-  `npm audit` runs as a CI gate. A port of the Express project above, not a new product.
+Formado em Agronegócio pela UNINTER. Experiência em venda técnica de soja, milho e algodão no Mato Grosso.
 
-## What I work on (private repositories)
+## Produtos
 
-Most of my code lives in private repositories for clients and my own
-products, so it is not listed here. I am happy to walk through it.
+- **[Pulso do Campo](https://pulsodocampo.com.br)** — app de agronegócio na App Store (developer: Gabriel Vesz). Em produção, com RAG sobre um corpus agronômico: na primeira avaliação fixa de 19 perguntas (15/10/2026), 18 de 19 passaram (0,947), sem violações de dose, produto ou marca.
+- **Belo Brasil Insumos** — app de estoque de insumos e aplicações por talhão.
+- **Sistema Disciplinar Pantanal** — sistema em produção, com 13.814 alunos reais.
 
-- Pulso do Campo, a farming app with production RAG over an agronomic
-  corpus. Retrieval uses curated metadata plus reranking, and the final
-  answers are scored by a fixed 19-question evaluation: 18 of 19 passed
-  (0.947), with zero dose, product or brand violations, on the first
-  production run (15 Oct 2026).
-- A multi-agent workflow that finds problems, has a skeptic try to refute
-  each finding, ranks them, and opens PRs. Security review rounds on it
-  found and closed real issues (for example a race between reading CI
-  status and the commit SHA).
-- An issue-to-PR pipeline: an issue I open is implemented by a coding
-  agent in an isolated worktree; the PR stays a draft until the repo's
-  own checks pass. A separate read-only reviewer then judges the diff at
-  a fixed commit, and only with green CI and its approval can the PR be
-  merged, pinned to that commit. PRs that touch files in sensitive paths
-  (database, auth, payments, CI, agent rules) are held back from the
-  automatic merge and wait for a session with me.
+O código desses produtos fica em repositórios privados. O trabalho público está abaixo.
 
-## How the public repos are kept
+## Trabalho público
 
-Every repo runs CI on each PR with a read-only token, actions pinned by
-commit SHA, a 10-minute timeout, and Dependabot. The main branch only
-changes through a pull request with green CI.
+- [pulso-conteudo](https://github.com/TheLionGab/pulso-conteudo) — vídeos, peças e material de divulgação do Pulso do Campo.
+- [whatsapp-gateway-express](https://github.com/TheLionGab/whatsapp-gateway-express) — gateway da WhatsApp Cloud API em Express e TypeScript (Node 22, Zod, webhooks assinados, modo dry-run, Vitest + Supertest, 14 testes).
+- [whatsapp-gateway-nestjs](https://github.com/TheLionGab/whatsapp-gateway-nestjs) — o mesmo serviço em NestJS (guards, pipe Zod, 23 testes; `npm audit` no CI). Não é um produto novo, é a portagem do projeto Express. Demonstração: [whatsapp-cloud-api-nestjs.vercel.app](https://whatsapp-cloud-api-nestjs.vercel.app).
+- [agent-merge-guard](https://github.com/TheLionGab/agent-merge-guard) — regras determinísticas para merge de PRs criadas por agentes (allowlist de caminhos, SHA único, CI). O agente só lê; a decisão de merge é uma função determinística, e texto não confiável entra como dado. 21 testes, inclusive por mutação.
+- [deterministic-answer-grader](https://github.com/TheLionGab/deterministic-answer-grader) — avaliador offline em Deno/TypeScript para respostas de LLM (regras versionadas, falhas de segurança explícitas, fixture de 19 casos; 18 de 19 / 0,947 numa execução de produção).
+
+## Como o trabalho com agentes é feito
+
+Um pipeline de issue para PR: a issue é implementada por um agente num worktree isolado; a PR fica em rascunho até os checks do próprio repo passarem. Um revisor só-leitura avalia o diff num commit fixo, e o merge só acontece com CI verde e essa aprovação, preso àquele commit. PRs que tocam caminhos sensíveis (banco, auth, pagamentos, CI, regras de agente) saem do merge automático e esperam uma sessão comigo.
+
+Há também um fluxo que encontra problemas, tem um cético tentando refutar cada achado, ranqueia e abre PRs. Rodadas de revisão de segurança já fecharam falhas reais (por exemplo uma corrida entre a leitura do status do CI e o SHA do commit).
+
+## Como os repositórios públicos são mantidos
+
+Cada repo roda CI em toda PR com token só-leitura, Actions fixadas por SHA, timeout de 10 minutos e Dependabot. A branch `main` só muda por pull request com CI verde.
 
 ## Stack
 
-TypeScript, Node.js, Express, Zod, Vitest, React Native/Expo,
-Supabase/Postgres (RLS, pgvector), GitHub Actions.
+TypeScript, React Native, Expo, Supabase/Postgres (RLS, pgvector), Next.js, NestJS, Node.js, Express, Zod, Vitest, Vercel, GitHub Actions.
+
+## Contato
+
+- LinkedIn: [liongabdev](https://www.linkedin.com/in/liongabdev/)
+- Instagram: [gabrielsfreddo](https://www.instagram.com/gabrielsfreddo/) · [gabrielvesz](https://www.instagram.com/gabrielvesz/)
+
+## Stats
+
+Os cartões abaixo leem só o que é público no GitHub.
+
+[![GitHub stats](https://github-readme-stats.vercel.app/api?username=TheLionGab&show_icons=true&theme=transparent&hide_title=true&count_private=false)](https://github.com/TheLionGab)
+[![Top langs](https://github-readme-stats.vercel.app/api/top-langs/?username=TheLionGab&layout=compact&theme=transparent&count_private=false)](https://github.com/TheLionGab)
