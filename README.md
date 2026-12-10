@@ -40,10 +40,3 @@ TypeScript, React Native, Expo, Supabase/Postgres (RLS, pgvector), Next.js, Nest
 
 - LinkedIn: [liongabdev](https://www.linkedin.com/in/liongabdev/)
 - Instagram: [gabrielsfreddo](https://www.instagram.com/gabrielsfreddo/) · [gabrielvesz](https://www.instagram.com/gabrielvesz/)
-
-## Stats
-
-Os cartões abaixo leem só o que é público no GitHub.
-
-[![GitHub stats](https://github-readme-stats.vercel.app/api?username=TheLionGab&show_icons=true&theme=transparent&hide_title=true&count_private=false)](https://github.com/TheLionGab)
-[![Top langs](https://github-readme-stats.vercel.app/api/top-langs/?username=TheLionGab&layout=compact&theme=transparent&count_private=false)](https://github.com/TheLionGab)
